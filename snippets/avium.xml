@@ -50,7 +50,9 @@
 
     <!-- Packages -->
     <project path="packages/apps/AviumFreeWindow" name="android_packages_apps_AviumFreeWindow" remote="avium" />
+    <project path="packages/apps/AviumSideBar" name="android_packages_apps_AviumSideBar" remote="avium" />
     <project path="packages/apps/AviumSetup" name="android_packages_apps_AviumSetup" remote="avium" />
+    <project path="packages/apps/AviumPermission" name="android_packages_apps_AviumPermission" remote="avium" />
     <project path="packages/apps/AviumSystemUIEX" name="android_packages_apps_AviumSystemUIEX" remote="avium" />
     <project path="packages/apps/BtHelper" name="android_packages_apps_BtHelper" remote="avium" />
     <project path="packages/apps/CatShare" name="android_packages_apps_CatShare" remote="avium" />
