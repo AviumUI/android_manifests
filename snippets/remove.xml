@@ -26,6 +26,7 @@
     <remove-project name="platform/packages/modules/IntentResolver" />
     <remove-project name="LineageOS/android_packages_modules_Nfc" />
     <remove-project name="LineageOS/android_packages_modules_Connectivity" />
+    <remove-project name="LineageOS/android_packages_modules_Permission" />
 
     <!-- System -->
     <remove-project name="LineageOS/android_system_core"/>
