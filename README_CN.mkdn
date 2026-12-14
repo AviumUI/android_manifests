@@ -20,7 +20,7 @@
 
 ```bash
 # Initialize local repository
-repo init -u https://github.com/AviumUI/android_manifests -b avium-17 --git-lfs
+repo init -u https://github.com/AviumUI/android_manifests -b avium-17.2 --git-lfs
 
 # Sync
 repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
@@ -51,7 +51,7 @@ TARGET_GOOGLEIME_OVERRIDE_IME ?= false
 # 用于隐藏 bootloader 解锁状态
 AVIUM_FORCE_SET_FAKE_PROP ?= false
 
-# 通常在 Android 16 QPR2 上，模糊已经默认启用
+# 通常在 Android 17 QPR2 上，模糊已经默认启用
 # 将 TARGET_FORCE_ENABLE_BLUR 指定为true来强制开启模糊
 TARGET_FORCE_ENABLE_BLUR ?= false
 ```
@@ -64,7 +64,7 @@ TARGET_FORCE_ENABLE_BLUR ?= false
 . build/envsetup.sh
 
 # Choose a target
-lunch lineage_$device-bp4a-userdebug
+lunch lineage_$device-cp4a-userdebug
 
 # To build
 m bacon -j$(nproc --all)

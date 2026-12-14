@@ -1,31 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
 
-    <!-- Art -->
-    <remove-project name="platform/art" />
+  <!-- Replaced by AviumUI (snippets/avium.xml) -->
+  <!-- ART -->
+  <remove-project name="platform/art" />
 
-    <!-- Bootable -->
-    <remove-project name="LineageOS/android_bootable_recovery" />
+  <!-- Bootable -->
+  <remove-project name="platform/bootable/recovery" />
 
-    <!-- Build -->
-    <remove-project name="LineageOS/android_build" />
-    <remove-project name="LineageOS/android_build_soong" />
-    
-    <!-- Frameworks -->
-    <remove-project name="LineageOS/android_frameworks_av" />
-    <remove-project name="LineageOS/android_frameworks_base" />
-    <remove-project name="LineageOS/android_frameworks_libs_systemui" />
-    <remove-project name="LineageOS/android_frameworks_native" />
-    <remove-project name="LineageOS/android_frameworks_opt_telephony" />
+  <!-- Build -->
+  <remove-project name="platform/build" />
+  <remove-project name="platform/build/soong" />
 
-    <!-- Packages -->
-    <remove-project name="LineageOS/android_packages_apps_Launcher3" />
-    <remove-project name="LineageOS/android_packages_apps_Messaging" />
-    <remove-project name="LineageOS/android_packages_apps_Settings" />
-    <remove-project name="LineageOS/android_packages_modules_Nfc" />
+  <!-- Frameworks -->
+  <remove-project name="platform/frameworks/av" />
+  <remove-project name="platform/frameworks/base" />
+  <remove-project name="platform/frameworks/libs/systemui" />
+  <remove-project name="platform/frameworks/native" />
+  <remove-project name="platform/frameworks/opt/telephony" />
 
-    <!-- System -->
-    <remove-project name="LineageOS/android_system_core"/>
-    <remove-project name="LineageOS/android_system_security" />
+  <!-- Packages -->
+  <remove-project name="platform/packages/apps/Launcher3" />
+  <remove-project name="platform/packages/apps/Messaging" />
+  <remove-project name="platform/packages/apps/Settings" />
+  <remove-project name="platform/packages/modules/Connectivity" />
+  <remove-project name="platform/packages/modules/Nfc" />
+  <remove-project name="platform/packages/modules/Permission" />
+  <remove-project name="platform/packages/modules/Wifi" />
+
+  <!-- System -->
+  <remove-project name="platform/system/core" />
+  <remove-project name="platform/system/netd" />
+  <remove-project name="platform/system/security" />
+  <remove-project name="platform/system/sepolicy" />
+
+  <!-- Replaced by LineageOS 24 selective libraries & apps (snippets/lineage.xml) -->
+  <remove-project name="platform/external/e2fsprogs" />
+  <remove-project name="platform/external/exfatprogs" />
+  <remove-project name="platform/packages/apps/DeskClock" />
+  <remove-project name="platform/external/gptfdisk" />
+  <remove-project name="platform/external/mksh" />
+
+  <!--
+    Pending AviumUI QPR2 fork repos (not yet pushed to AviumUI/avium-17.2):
+    <remove-project name="platform/packages/modules/adb" />
+    <remove-project name="platform/system/update_engine" />
+  -->
 
 </manifest>

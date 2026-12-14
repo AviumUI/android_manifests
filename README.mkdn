@@ -21,7 +21,7 @@
 
 ```bash
 # Initialize local repository
-repo init -u https://github.com/AviumUI/android_manifests -b avium-17 --git-lfs
+repo init -u https://github.com/AviumUI/android_manifests -b avium-17.2 --git-lfs
 
 # Sync
 repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
@@ -58,7 +58,7 @@ TARGET_GOOGLEIME_OVERRIDE_IME ?= false
 AVIUM_FORCE_SET_FAKE_PROP ?= false
 
 # Blur Effect
-# The blur usually enabled on Android 16 QPR2.
+# The blur usually enabled on Android 17 QPR2.
 # If the blur not enabled, set to true to force enable blur for SystemUI.
 TARGET_FORCE_ENABLE_BLUR ?= false
 ```
@@ -71,7 +71,7 @@ Please add these configs to lineage_xxx.mk, device.mk or equivalent Makefile.
 . build/envsetup.sh
 
 # Choose a target
-lunch lineage_$device-bp4a-userdebug
+lunch lineage_$device-cp4a-userdebug
 
 # To build
 m bacon -j$(nproc --all)
