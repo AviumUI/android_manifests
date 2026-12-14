@@ -1,91 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
 
-<remote name="avium"
-        fetch="https://github.com/AviumUI"
-        sync-c="true"
-        sync-j="4"
-        revision="refs/heads/avium-16.2"
-        review="review.aviumui.org" />
+  <!-- Manifest -->
+  <project path="android" name="android_manifests" remote="avium" />
 
-    <project path="android" name="android_manifests" remote="avium" />
+  <!-- ART -->
+  <project path="art" name="android_art" groups="pdk" remote="avium" />
 
-    <!-- ART -->
-    <project path="art" name="android_art" remote="avium" />
+  <!-- Bootable -->
+  <project path="bootable/recovery" name="android_bootable_recovery" groups="pdk" remote="avium" />
 
-    <!-- Bootable -->
-    <project path="bootable/recovery" name="android_bootable_recovery" groups="pdk" remote="avium" />
+  <!-- Build -->
+  <project path="build/make" name="android_build" groups="pdk,sysui-studio" remote="avium">
+    <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
+    <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
+    <linkfile src="core" dest="build/core" />
+    <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
+    <linkfile src="target" dest="build/target" />
+    <linkfile src="tools" dest="build/tools" />
+  </project>
+  <project path="build/soong" name="android_build_soong" groups="pdk,tradefed,sysui-studio" remote="avium">
+    <linkfile src="root.bp" dest="Android.bp" />
+    <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
+  </project>
 
-    <!-- Build -->
-    <project path="build/make" name="android_build" groups="pdk,sysui-studio" remote="avium" >
-        <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
-        <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
-        <linkfile src="core" dest="build/core" />
-        <linkfile src="envsetup.sh" dest="build/envsetup.sh" />
-        <linkfile src="target" dest="build/target" />
-        <linkfile src="tools" dest="build/tools" />
-    </project>
+  <!-- External (AOSP 17 QPR2 + recovery/LOS24 patches) -->
+  <project path="external/e2fsprogs" name="android_external_e2fsprogs" groups="pdk" remote="avium" />
+  <project path="external/gptfdisk" name="android_external_gptfdisk" groups="pdk" remote="avium" />
+  <project path="external/mksh" name="android_external_mksh" groups="pdk" remote="avium" />
 
-    <project path="build/soong" name="android_build_soong" groups="pdk,tradefed" remote="avium" >
-        <linkfile src="root.bp" dest="Android.bp" />
-        <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
-    </project>
+  <!-- Frameworks -->
+  <project path="frameworks/av" name="android_frameworks_av" groups="pdk,sysui-studio" remote="avium" />
+  <project path="frameworks/base" name="android_frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="avium" />
+  <project path="frameworks/libs/systemui" name="android_frameworks_libs_systemui" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="avium" />
+  <project path="frameworks/native" name="android_frameworks_native" groups="pdk,sysui-studio" remote="avium" />
+  <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" groups="pdk,sysui-studio" remote="avium" />
 
-    <!-- Device -->
-    <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy"  remote="avium" />
+  <!-- Packages: AOSP overrides -->
+  <project path="packages/apps/Launcher3" name="android_packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="avium" />
+  <project path="packages/apps/Messaging" name="android_packages_apps_Messaging" groups="pdk-fs" remote="avium" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" remote="avium" />
+  <project path="packages/modules/adb" name="android_packages_modules_adb" groups="pdk" remote="avium" />
+  <project path="packages/modules/Connectivity" name="android_packages_modules_Connectivity" groups="pdk-cw-fs,pdk-fs" remote="avium" />
+  <project path="packages/modules/Nfc" name="android_packages_modules_Nfc" groups="apps_nfc,pdk-fs,pdk-cw-fs" remote="avium" />
+  <project path="packages/modules/Permission" name="android_packages_modules_Permission" groups="pdk-cw-fs,pdk-fs" remote="avium" />
+  <project path="packages/modules/Wifi" name="android_packages_modules_Wifi" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="avium" />
 
-    <!-- Frameworks -->
-    <project path="frameworks/av" name="android_frameworks_av" groups="pdk,sysui-studio" remote="avium" />
-    <project path="frameworks/base" name="android_frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="avium" />
-    <project path="frameworks/libs/systemui" name="android_frameworks_libs_systemui" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="avium" />
-    <project path="frameworks/native" name="android_frameworks_native" groups="pdk" remote="avium" />
-    <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" groups="pdk,sysui-studio" remote="avium" />
+  <!-- Packages: AviumUI APEX modules -->
+  <project path="packages/modules/AviumPopUpView" name="android_packages_modules_AviumPopUpView" remote="avium" />
 
-    <!-- Hardware -->
-    <project path="hardware/qcom-caf/sm8750/display/core" name="android_vendor_qcom_opensource_display-core" groups="qcom" revision="avium-16.2-caf-sm8750" remote="avium" />
-    <project path="hardware/qcom-caf/sm8750/display/hal" name="android_hardware_qcom_display" groups="qcom" revision="avium-16.2-caf-sm8750" remote="avium" />
+  <!-- Packages: AviumUI apps -->
+  <project path="packages/apps/AviumLockscreenEdit" name="android_packages_apps_AviumLockscreenEdit" remote="avium" />
+  <project path="packages/apps/AviumLyricBarCore" name="android_packages_apps_AviumLyricBarCore" remote="avium" />
+  <project path="packages/apps/AviumPermission" name="android_packages_apps_AviumPermission" remote="avium" />
+  <project path="packages/apps/AviumSetup" name="android_packages_apps_AviumSetup" remote="avium" />
+  <project path="packages/apps/AviumSmartSideBar" name="android_packages_apps_AviumSmartSideBar" remote="avium" />
+  <project path="packages/apps/AviumSystemUIEX" name="android_packages_apps_AviumSystemUIEX" remote="avium" />
+  <project path="packages/apps/AviumUseful" name="android_packages_apps_AviumUseful" remote="avium" />
+  <project path="packages/apps/BtHelper" name="android_packages_apps_BtHelper" remote="avium" />
+  <project path="packages/apps/ColumbusService" name="android_packages_apps_ColumbusService" remote="avium" />
+  <project path="packages/apps/FeatureSettings" name="android_packages_apps_FeatureSettings" remote="avium" />
+  <project path="packages/apps/GameSpace" name="android_packages_apps_GameSpace" remote="avium" />
+  <project path="packages/apps/MoonOCR" name="android_packages_apps_MoonOCR" remote="avium" />
+  <project path="packages/apps/MoonWidget" name="android_packages_apps_MoonWidget" remote="avium" />
+  <project path="packages/apps/Note" name="android_packages_apps_Note" remote="avium" />
+  <project path="packages/apps/OmniJaws" name="android_packages_apps_OmniJaws" remote="avium" />
+  <project path="packages/apps/ParanoidSense" name="android_packages_apps_ParanoidSense" remote="avium" />
+  <project path="packages/apps/PocketMode" name="android_packages_apps_PocketMode" remote="avium" />
+  <project path="packages/apps/SystemUITools" name="android_packages_apps_SystemUITools" remote="avium" />
+  <project path="packages/apps/Updater" name="android_packages_apps_Updater" remote="avium" />
+  <project path="packages/apps/Via" name="android_packages_apps_Via" remote="avium" />
 
-    <!-- lineage-sdk -->
-    <project path="lineage-sdk" name="android_lineage-sdk" remote="avium" />
+  <!-- Packages: AviumUI optional/prebuilt apps (tracking avium-16.2 until avium-17.2 branch is cut) -->
+  <project path="packages/apps/CatShare" name="android_packages_apps_CatShare" revision="avium-16.2" remote="avium" />
+  <project path="packages/apps/DepthWallpaperHelper" name="android_packages_apps_DepthWallpaperHelper" revision="avium-16.2" remote="avium" />
+  <project path="packages/apps/ScreenshotEdit" name="android_packages_apps_ScreenshotEdit" revision="avium-16.2" remote="avium" />
+  <project path="packages/apps/Starmoment" name="android_packages_apps_Starmoment" revision="avium-16.2" remote="avium" />
 
-    <!-- Packages -->
-    <project path="packages/apps/AviumFreeWindow" name="android_packages_apps_AviumFreeWindow" remote="avium" />
-    <project path="packages/apps/AviumSetup" name="android_packages_apps_AviumSetup" remote="avium" />
-    <project path="packages/apps/AviumSystemUIEX" name="android_packages_apps_AviumSystemUIEX" remote="avium" />
-    <project path="packages/apps/BtHelper" name="android_packages_apps_BtHelper" remote="avium" />
-    <project path="packages/apps/CatShare" name="android_packages_apps_CatShare" remote="avium" />
-    <project path="packages/apps/DepthWallpaperHelper" name="android_packages_apps_DepthWallpaperHelper" remote="avium" />
-    <project path="packages/apps/Launcher3" name="android_packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="avium" />
-    <project path="packages/apps/LineageParts" name="android_packages_apps_LineageParts" remote="avium" />
-    <project path="packages/apps/Note" name="android_packages_apps_Note" remote="avium" />
-    <project path="packages/apps/Messaging" name="android_packages_apps_Messaging" groups="pdk-fs" remote="avium" />
-    <project path="packages/apps/ScreenshotEdit" name="android_packages_apps_ScreenshotEdit" remote="avium" />
-    <project path="packages/apps/Settings" name="android_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc" remote="avium" />
-    <project path="packages/apps/SetupWizard" name="android_packages_apps_SetupWizard" remote="avium" />
-    <project path="packages/apps/Starmoment" name="android_packages_apps_Starmoment" remote="avium"/>
-    <project path="packages/apps/Updater" name="android_packages_apps_Updater" remote="avium" />
-    <project path="packages/apps/Via" name="android_packages_apps_Via" remote="avium" />
-    <project path="packages/apps/OmniJaws" name="android_packages_apps_OmniJaws" remote="avium" />
-    <project path="packages/apps/FeatureSettings" name="android_packages_apps_FeatureSettings" remote="avium" />
-    <project path="packages/apps/MoonWidget" name="android_packages_apps_MoonWidget" remote="avium" />
-    <project path="packages/apps/AviumUseful" name="android_packages_apps_AviumUseful" remote="avium" />
-    <project path="packages/apps/SystemUITools" name="android_packages_apps_SystemUITools" remote="avium" />
-    <project path="packages/apps/GameSpace" name="android_packages_apps_GameSpace" remote="avium" />
-    <project path="packages/apps/AviumLockscreenEdit" name="android_packages_apps_AviumLockscreenEdit" remote="avium" />
-    <project path="packages/modules/Nfc" name="android_packages_modules_Nfc" groups="apps_nfc,pdk-fs,pdk-cw-fs" remote="avium" />
-    <project path="packages/apps/ParanoidSense" name="android_packages_apps_ParanoidSense" remote="avium" />
-    <project path="packages/apps/AviumLyricBarCore" name="android_packages_apps_AviumLyricBarCore" remote="avium" />
-    <project path="packages/apps/ColumbusService" name="android_packages_apps_ColumbusService" remote="avium" />
-    <project path="packages/resources/devicesettings" name="android_packages_resources_devicesettings" remote="avium" />
-    <project path="packages/overlays/Lineage" name="android_packages_overlays_Lineage" remote="avium" />
+  <!-- System -->
+  <project path="system/core" name="android_system_core" groups="pdk" remote="avium" />
+  <project path="system/netd" name="android_system_netd" groups="pdk" remote="avium" />
+  <project path="system/security" name="android_system_security" groups="pdk" remote="avium" />
+  <project path="system/sepolicy" name="android_system_sepolicy" groups="pdk" remote="avium" />
+  <project path="system/update_engine" name="android_system_update_engine" groups="pdk" remote="avium" />
 
-    <!-- System -->
-    <project path="system/core" name="android_system_core" groups="pdk" remote="avium" />
-    <project path="system/sepolicy" name="android_system_sepolicy" remote="avium" />
-    <project path="system/security" name="android_system_security" groups="pdk" remote="avium" />
+  <!-- Vendor -->
+  <project path="vendor/avium" name="android_vendor_avium" remote="avium" />
+  <project path="vendor/pixel/gsans" name="proprietary_vendor_pixel_gsans" remote="avium" />
 
-    <!-- Vendor -->
-    <project path="vendor/lineage" name="android_vendor_lineage" remote="avium" />
-    <project path="vendor/avium" name="android_vendor_avium" remote="avium" />
-    <project path="vendor/pixel/gsans" name="proprietary_vendor_pixel_gsans" remote="avium" />
 </manifest>
