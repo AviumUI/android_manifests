@@ -73,6 +73,7 @@
   <project path="packages/wallpapers/LivePicker" name="android_packages_wallpapers_LivePicker" groups="pdk-fs" remote="avium" />
 
   <!-- Packages: AviumUI APEX modules -->
+  <project path="packages/modules/AviumIsland" name="android_packages_modules_AviumIsland" remote="avium" />
   <project path="packages/modules/AviumPopUpView" name="android_packages_modules_AviumPopUpView" remote="avium" />
   <project path="packages/modules/LosHalShim" name="android_packages_modules_LosHalShim" remote="avium" />
 
