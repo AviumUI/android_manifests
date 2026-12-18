@@ -49,6 +49,7 @@
   <!-- Packages: AviumUI APEX modules -->
   <project path="packages/modules/AviumIsland" name="android_packages_modules_AviumIsland" remote="avium" />
   <project path="packages/modules/AviumPopUpView" name="android_packages_modules_AviumPopUpView" remote="avium" />
+  <project path="packages/modules/AviumShade" name="android_packages_modules_AviumShade" remote="avium" />
   <project path="packages/modules/LosHalShim" name="android_packages_modules_LosHalShim" remote="avium" />
 
   <!-- Packages: AviumUI apps -->
