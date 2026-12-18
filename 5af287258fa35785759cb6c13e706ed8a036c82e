@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "386543a4_c95d4dbb",
+        "filename": "snippets/lineage.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-18T05:30:27Z",
+      "side": 1,
+      "message": "与 snippets/avium.xml 中的 vendor/pixel/gsans 冲突：#500353 同时 inherit 两者且 #500459 已在 vendor/pixel/gsans 恢复 GoogleSansFlex-Regular.ttf，会导致 product/fonts/GoogleSansFlex-Regular.ttf 重复目标构建失败，建议移除此处或统一由单仓提供。",
+      "revId": "5af287258fa35785759cb6c13e706ed8a036c82e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fbc6c4_60b56a17",
+        "filename": "snippets/remove.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000000
+      },
+      "writtenOn": "2026-12-18T05:30:27Z",
+      "side": 1,
+      "message": "缺少 \u003cremove-project name\u003d\"platform/external/chromium-webview\" /\u003e；default.xml 第 134 行保留了 AOSP 的 external/chromium-webview，与 snippets/lineage.xml 第 23-30 行的嵌套子仓库及 linkfile 冲突，会导致全新 repo sync 失败。",
+      "revId": "5af287258fa35785759cb6c13e706ed8a036c82e",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
