@@ -11,6 +11,9 @@
     <remove-project name="LineageOS/android_build" />
     <remove-project name="LineageOS/android_build_soong" />
     
+    <!-- External -->
+    <remove-project name="LineageOS/android_external_wpa_supplicant_8" />
+
     <!-- Frameworks -->
     <remove-project name="LineageOS/android_frameworks_av" />
     <remove-project name="LineageOS/android_frameworks_base" />
