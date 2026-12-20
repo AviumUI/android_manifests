@@ -31,6 +31,7 @@
     <!-- System -->
     <remove-project name="LineageOS/android_system_core"/>
     <remove-project name="LineageOS/android_system_netd"/>
+    <remove-project name="LineageOS/android_system_keymaster" />
     <remove-project name="LineageOS/android_system_security" />
 
 </manifest>

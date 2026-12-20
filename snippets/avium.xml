@@ -91,6 +91,7 @@
     <project path="system/core" name="android_system_core" groups="pdk" remote="avium" />
     <project path="system/sepolicy" name="android_system_sepolicy" remote="avium" />
     <project path="system/netd" name="android_system_netd" remote="avium" />
+    <project path="system/keymaster" name="android_system_keymaster" groups="pdk" remote="avium" />
     <project path="system/security" name="android_system_security" groups="pdk" remote="avium" />
 
     <!-- Vendor -->
