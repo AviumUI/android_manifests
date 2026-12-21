@@ -19,6 +19,7 @@
     <linkfile src="target" dest="build/target" />
     <linkfile src="tools" dest="build/tools" />
   </project>
+  <project path="build/blueprint" name="android_build_blueprint" groups="pdk,tradefed" remote="avium" />
   <project path="build/soong" name="android_build_soong" groups="pdk,tradefed,sysui-studio" remote="avium">
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
@@ -38,6 +39,9 @@
   <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" groups="pdk,sysui-studio" remote="avium" />
 
   <!-- Packages: AOSP overrides -->
+  <project path="packages/apps/Contacts" name="android_packages_apps_Contacts" groups="pdk-fs" remote="avium" />
+  <project path="packages/apps/DeskClock" name="android_packages_apps_DeskClock" groups="pdk-fs" remote="avium" />
+  <project path="packages/apps/Dialer" name="android_packages_apps_Dialer" groups="pdk-fs" remote="avium" />
   <project path="packages/apps/Launcher3" name="android_packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="avium" />
   <project path="packages/apps/Messaging" name="android_packages_apps_Messaging" groups="pdk-fs" remote="avium" />
   <project path="packages/apps/Settings" name="android_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" remote="avium" />
@@ -52,6 +56,7 @@
   <project path="packages/modules/LosHalShim" name="android_packages_modules_LosHalShim" remote="avium" />
 
   <!-- Packages: AviumUI apps -->
+  <project path="packages/apps/AviumCamera" name="android_packages_apps_AviumCamera" remote="avium" />
   <project path="packages/apps/AviumLockscreenEdit" name="android_packages_apps_AviumLockscreenEdit" remote="avium" />
   <project path="packages/apps/AviumLyricBarCore" name="android_packages_apps_AviumLyricBarCore" remote="avium" />
   <project path="packages/apps/AviumPermission" name="android_packages_apps_AviumPermission" remote="avium" />
@@ -61,6 +66,8 @@
   <project path="packages/apps/AviumUseful" name="android_packages_apps_AviumUseful" remote="avium" />
   <project path="packages/apps/BtHelper" name="android_packages_apps_BtHelper" remote="avium" />
   <project path="packages/apps/ColumbusService" name="android_packages_apps_ColumbusService" remote="avium" />
+  <project path="packages/apps/Etar" name="android_packages_apps_Etar" remote="avium" />
+  <project path="packages/apps/ExactCalculator" name="android_packages_apps_ExactCalculator" remote="avium" />
   <project path="packages/apps/FeatureSettings" name="android_packages_apps_FeatureSettings" remote="avium" />
   <project path="packages/apps/GameSpace" name="android_packages_apps_GameSpace" remote="avium" />
   <project path="packages/apps/MoonOCR" name="android_packages_apps_MoonOCR" remote="avium" />
