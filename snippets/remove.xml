@@ -10,6 +10,7 @@
 
   <!-- Build -->
   <remove-project name="platform/build" />
+  <remove-project name="platform/build/blueprint" />
   <remove-project name="platform/build/soong" />
 
   <!-- External -->
@@ -26,6 +27,9 @@
   <remove-project name="platform/frameworks/opt/telephony" />
 
   <!-- Packages -->
+  <remove-project name="platform/packages/apps/Contacts" />
+  <remove-project name="platform/packages/apps/DeskClock" />
+  <remove-project name="platform/packages/apps/Dialer" />
   <remove-project name="platform/packages/apps/Launcher3" />
   <remove-project name="platform/packages/apps/Messaging" />
   <remove-project name="platform/packages/apps/Settings" />
@@ -46,6 +50,5 @@
   <!-- Replaced by LineageOS 24 selective libraries & apps (snippets/lineage.xml) -->
   <remove-project name="platform/external/chromium-webview" />
   <remove-project name="platform/external/exfatprogs" />
-  <remove-project name="platform/packages/apps/DeskClock" />
 
 </manifest>
