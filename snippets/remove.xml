@@ -16,6 +16,7 @@
   <remove-project name="platform/external/e2fsprogs" />
   <remove-project name="platform/external/gptfdisk" />
   <remove-project name="platform/external/mksh" />
+  <remove-project name="platform/external/wpa_supplicant_8" />
 
   <!-- Frameworks -->
   <remove-project name="platform/frameworks/av" />
