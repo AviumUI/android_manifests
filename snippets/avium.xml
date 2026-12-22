@@ -19,6 +19,7 @@
     <linkfile src="target" dest="build/target" />
     <linkfile src="tools" dest="build/tools" />
   </project>
+  <project path="build/blueprint" name="android_build_blueprint" groups="pdk,tradefed" remote="avium" />
   <project path="build/soong" name="android_build_soong" groups="pdk,tradefed,sysui-studio" remote="avium">
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
@@ -28,6 +29,7 @@
   <project path="external/e2fsprogs" name="android_external_e2fsprogs" groups="pdk" remote="avium" />
   <project path="external/gptfdisk" name="android_external_gptfdisk" groups="pdk" remote="avium" />
   <project path="external/mksh" name="android_external_mksh" groups="pdk" remote="avium" />
+  <project path="external/wpa_supplicant_8" name="android_external_wpa_supplicant_8" groups="pdk" remote="avium" />
 
   <!-- Frameworks -->
   <project path="frameworks/av" name="android_frameworks_av" groups="pdk,sysui-studio" remote="avium" />
@@ -38,7 +40,6 @@
 
   <!-- Packages: AOSP overrides -->
   <project path="packages/apps/Launcher3" name="android_packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="avium" />
-  <project path="packages/apps/Messaging" name="android_packages_apps_Messaging" groups="pdk-fs" remote="avium" />
   <project path="packages/apps/Settings" name="android_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" remote="avium" />
   <project path="packages/modules/adb" name="android_packages_modules_adb" groups="pdk" remote="avium" />
   <project path="packages/modules/Connectivity" name="android_packages_modules_Connectivity" groups="pdk-cw-fs,pdk-fs" remote="avium" />
@@ -51,6 +52,14 @@
   <project path="packages/modules/LosHalShim" name="android_packages_modules_LosHalShim" remote="avium" />
 
   <!-- Packages: AviumUI apps -->
+  <project path="packages/apps/AviumCalculator" name="android_packages_apps_AviumCalculator" remote="avium" />
+  <project path="packages/apps/AviumCalendar" name="android_packages_apps_AviumCalendar" remote="avium" />
+  <project path="packages/apps/AviumCamera" name="android_packages_apps_AviumCamera" remote="avium" />
+  <project path="packages/apps/AviumClock" name="android_packages_apps_AviumClock" remote="avium" />
+  <project path="packages/apps/AviumContacts" name="android_packages_apps_AviumContacts" remote="avium" />
+  <project path="packages/apps/AviumDialer" name="android_packages_apps_AviumDialer" remote="avium" />
+  <project path="packages/apps/AviumGallery" name="android_packages_apps_AviumGallery" remote="avium" />
+  <project path="packages/apps/AviumMessaging" name="android_packages_apps_AviumMessaging" remote="avium" />
   <project path="packages/apps/AviumLockscreenEdit" name="android_packages_apps_AviumLockscreenEdit" remote="avium" />
   <project path="packages/apps/AviumLyricBarCore" name="android_packages_apps_AviumLyricBarCore" remote="avium" />
   <project path="packages/apps/AviumPermission" name="android_packages_apps_AviumPermission" remote="avium" />
@@ -80,6 +89,7 @@
 
   <!-- System -->
   <project path="system/core" name="android_system_core" groups="pdk" remote="avium" />
+  <project path="system/keymaster" name="android_system_keymaster" groups="pdk" remote="avium" />
   <project path="system/netd" name="android_system_netd" groups="pdk" remote="avium" />
   <project path="system/security" name="android_system_security" groups="pdk" remote="avium" />
   <project path="system/sepolicy" name="android_system_sepolicy" groups="pdk" remote="avium" />
