@@ -2,23 +2,46 @@
 <manifest>
 
   <!--
-    Selective LineageOS 24 (lineage-24.0) libraries, HAL interfaces, tools, and CAF repos.
+    Selective LineageOS 24 (lineage-24.0 / lineage-24.2) libraries, HAL interfaces, tools, and CAF repos.
     NOTE: lineage-sdk, LineageParts, Profiles, LineageCustomizer, and vendor/lineage are
     intentionally excluded; Lineage HAL controls will be provided via a standalone APEX
     compatibility layer.
   -->
 
   <!-- LineageOS HAL interfaces, shims, and device-tree compatibility -->
+  <!--
+    NOTE: vendor/avium/sepolicy already covers hal_lineage_* rules, and avium_adapt_dt maps
+    device/lineage/sepolicy/{common,qcom}/sepolicy.mk to vendor/avium/sepolicy/. Kept intact
+    here for unadapted/shared device-tree sepolicy includes (e.g. libperfmgr, atfwd).
+  -->
+  <project path="device/lineage/atv" name="android_device_lineage_atv" remote="lineage" />
+  <project path="device/lineage/car" name="android_device_lineage_car" remote="lineage" />
   <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="lineage" />
   <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="lineage" />
   <project path="hardware/lineage/generic-ims" name="android_hardware_lineage_generic-ims" remote="lineage" />
   <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="lineage" />
   <project path="packages/resources/devicesettings" name="android_packages_resources_devicesettings" remote="lineage" />
-  <project path="hardware/google/pixel" name="android_hardware_google_pixel" groups="generic_fs,pixel,pdk-gs-arm,pdk-gs-imgtec,pdk-desktop" remote="lineage" />
-  <project path="hardware/google/pixel-sepolicy" name="android_hardware_google_pixel-sepolicy" groups="generic_fs,pixel,pdk-desktop" remote="lineage" />
+  <project path="hardware/google/pixel" name="android_hardware_google_pixel" groups="generic_fs,pixel,pdk-gs-arm,pdk-gs-imgtec,pdk-desktop" revision="lineage-24.2" remote="lineage" />
+  <project path="hardware/google/pixel-sepolicy" name="android_hardware_google_pixel-sepolicy" groups="generic_fs,pixel,pdk-desktop" revision="lineage-24.2" remote="lineage" />
   <project path="hardware/knowles/athletico/sound_trigger_hal" name="android_hardware_knowles_athletico_sound_trigger_hal" groups="coral" remote="lineage" />
 
-  <!-- LineageOS 24 external utilities and WebView -->
+  <!-- LineageOS 24.2 hardware HAL & device-tree compatibility overrides -->
+  <project path="hardware/broadcom/libbt" name="android_hardware_broadcom_libbt" groups="pdk" revision="lineage-24.2" remote="lineage" />
+  <project path="hardware/broadcom/wlan" name="android_hardware_broadcom_wlan" groups="pdk,broadcom_wlan" revision="lineage-24.2" remote="lineage" />
+  <project path="hardware/google/camera" name="android_hardware_google_camera" groups="pdk" revision="lineage-24.2" remote="lineage" />
+  <project path="hardware/interfaces" name="android_hardware_interfaces" groups="pdk,sysui-studio" revision="lineage-24.2" remote="lineage" />
+  <project path="hardware/libhardware" name="android_hardware_libhardware" groups="pdk" revision="lineage-24.2" remote="lineage" />
+  <project path="hardware/nxp/nfc" name="android_hardware_nxp_nfc" groups="pdk" revision="lineage-24.2" remote="lineage" />
+  <project path="hardware/qcom/wlan" name="android_hardware_qcom_wlan" groups="qcom_wlan,pdk-qcom" revision="lineage-24.2" remote="lineage" />
+  <project path="hardware/st/nfc" name="android_hardware_st_nfc" groups="pdk" revision="lineage-24.2" remote="lineage" />
+
+  <!-- LineageOS 24.2 system storage, retrofit dynamic partition & BPF compatibility overrides -->
+  <project path="system/bpf" name="android_system_bpf" groups="pdk" revision="lineage-24.2" remote="lineage" />
+  <project path="system/extras" name="android_system_extras" groups="pdk" revision="lineage-24.2" remote="lineage" />
+  <project path="system/fs/fs_mgr" name="android_system_fs_fs_mgr" groups="pdk" revision="lineage-24.2" remote="lineage" />
+  <project path="system/vold" name="android_system_vold" groups="pdk" revision="lineage-24.2" remote="lineage" />
+
+  <!-- LineageOS 24 external utilities, fonts, audio libraries and WebView -->
   <project path="external/bash" name="android_external_bash" remote="lineage" />
   <project path="external/chromium-webview/patches" name="android_external_chromium-webview_patches" groups="pdk" revision="main" remote="lineage">
     <linkfile src="os_pickup.bp" dest="external/chromium-webview/Android.bp" />
@@ -29,12 +52,15 @@
   <project path="external/chromium-webview/prebuilt/x86" name="android_external_chromium-webview_prebuilt_x86" groups="pdk" revision="main" remote="lineage" />
   <project path="external/chromium-webview/prebuilt/x86_64" name="android_external_chromium-webview_prebuilt_x86_64" groups="pdk" revision="main" remote="lineage" />
   <project path="external/exfatprogs" name="android_external_exfatprogs" remote="lineage" />
+  <project path="external/google-fonts/google-sans-flex" name="android_external_google-fonts_google-sans-flex" remote="lineage" />
   <project path="external/htop" name="android_external_htop" remote="lineage" />
   <project path="external/libncurses" name="android_external_libncurses" remote="lineage" />
   <project path="external/nano" name="android_external_nano" remote="lineage" />
   <project path="external/ntfs-3g" name="android_external_ntfs-3g" remote="lineage" />
   <project path="external/openssh" name="android_external_openssh" groups="pdk" remote="lineage" />
   <project path="external/rsync" name="android_external_rsync" remote="lineage" />
+  <project path="external/tinyalsa" name="android_external_tinyalsa" groups="pdk" revision="lineage-24.2" remote="lineage" />
+  <project path="external/tinycompress" name="android_external_tinycompress" groups="pdk" revision="lineage-24.2" remote="lineage" />
   <project path="external/unrar" name="android_external_unrar" remote="lineage" />
   <project path="external/vim" name="android_external_vim" remote="lineage" />
 
