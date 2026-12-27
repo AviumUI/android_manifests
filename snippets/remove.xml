@@ -27,13 +27,34 @@
   <remove-project name="platform/frameworks/opt/telephony" />
 
   <!-- Packages -->
+  <remove-project name="platform/packages/apps/AvatarPicker" />
+  <remove-project name="platform/packages/apps/CertInstaller" />
+  <remove-project name="platform/packages/apps/ContactsPicker" />
+  <remove-project name="platform/packages/apps/DeviceDiagnostics" />
+  <remove-project name="platform/packages/apps/DocumentsUI" />
+  <remove-project name="platform/packages/apps/EmergencyInfo" />
+  <remove-project name="platform/packages/apps/EyeDropper" />
+  <remove-project name="platform/packages/apps/HTMLViewer" />
+  <remove-project name="platform/packages/apps/KeyChain" />
   <remove-project name="platform/packages/apps/Launcher3" />
+  <remove-project name="platform/packages/apps/MusicFX" />
+  <remove-project name="platform/packages/apps/PrivateSpace" />
   <remove-project name="platform/packages/apps/Settings" />
+  <remove-project name="platform/packages/apps/SettingsIntelligence" />
+  <remove-project name="platform/packages/apps/Stk" />
+  <remove-project name="platform/packages/apps/StorageManager" />
+  <remove-project name="platform/packages/apps/ThemePicker" />
+  <remove-project name="platform/packages/apps/WallpaperPicker2" />
   <remove-project name="platform/packages/modules/adb" />
+  <remove-project name="platform/packages/modules/CaptivePortalLogin" />
   <remove-project name="platform/packages/modules/Connectivity" />
   <remove-project name="platform/packages/modules/Nfc" />
   <remove-project name="platform/packages/modules/Permission" />
   <remove-project name="platform/packages/modules/Wifi" />
+  <remove-project name="platform/packages/services/BuiltInPrintService" />
+  <remove-project name="platform/packages/services/Telecomm" />
+  <remove-project name="platform/packages/services/Telephony" />
+  <remove-project name="platform/packages/wallpapers/LivePicker" />
 
   <!-- System -->
   <remove-project name="platform/system/core" />
