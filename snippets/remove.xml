@@ -64,8 +64,22 @@
   <remove-project name="platform/system/sepolicy" />
   <remove-project name="platform/system/update_engine" />
 
-  <!-- Replaced by LineageOS 24 selective libraries & apps (snippets/lineage.xml) -->
+  <!-- Replaced by LineageOS 24 selective libraries, HALs & apps (snippets/lineage.xml) -->
   <remove-project name="platform/external/chromium-webview" />
   <remove-project name="platform/external/exfatprogs" />
+  <remove-project name="platform/external/tinyalsa" />
+  <remove-project name="platform/external/tinycompress" />
+  <remove-project name="platform/hardware/broadcom/libbt" />
+  <remove-project name="platform/hardware/broadcom/wlan" />
+  <remove-project name="platform/hardware/google/camera" />
+  <remove-project name="platform/hardware/interfaces" />
+  <remove-project name="platform/hardware/libhardware" />
+  <remove-project name="platform/hardware/nxp/nfc" />
+  <remove-project name="platform/hardware/qcom/wlan" />
+  <remove-project name="platform/hardware/st/nfc" />
+  <remove-project name="platform/system/bpf" />
+  <remove-project name="platform/system/extras" />
+  <remove-project name="platform/system/fs/fs_mgr" />
+  <remove-project name="platform/system/vold" />
 
 </manifest>
