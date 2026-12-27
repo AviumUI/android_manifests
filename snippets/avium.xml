@@ -38,6 +38,9 @@
   <project path="frameworks/native" name="android_frameworks_native" groups="pdk,sysui-studio" remote="avium" />
   <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" groups="pdk,sysui-studio" remote="avium" />
 
+  <!-- Hardware -->
+  <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="avium" />
+
   <!-- Packages: AOSP overrides -->
   <project path="packages/apps/AvatarPicker" name="android_packages_apps_AvatarPicker" groups="pdk-fs" remote="avium" />
   <project path="packages/apps/CertInstaller" name="android_packages_apps_CertInstaller" groups="pdk-cw-fs,pdk-fs" remote="avium" />
@@ -66,6 +69,7 @@
   <project path="packages/services/BuiltInPrintService" name="android_packages_services_BuiltInPrintService" groups="pdk-cw-fs,pdk-fs" remote="avium" />
   <project path="packages/services/Telecomm" name="android_packages_services_Telecomm" groups="pdk-cw-fs,pdk-fs" remote="avium" />
   <project path="packages/services/Telephony" name="android_packages_services_Telephony" groups="pdk-cw-fs,pdk-fs" remote="avium" />
+  <project path="packages/resources/devicesettings" name="android_packages_resources_devicesettings" remote="avium" />
   <project path="packages/wallpapers/LivePicker" name="android_packages_wallpapers_LivePicker" groups="pdk-fs" remote="avium" />
 
   <!-- Packages: AviumUI APEX modules -->
@@ -85,6 +89,7 @@
   <project path="packages/apps/AviumLyricBarCore" name="android_packages_apps_AviumLyricBarCore" remote="avium" />
   <project path="packages/apps/AviumPermission" name="android_packages_apps_AviumPermission" remote="avium" />
   <project path="packages/apps/AviumSetup" name="android_packages_apps_AviumSetup" remote="avium" />
+  <project path="packages/apps/AviumSetupWizard" name="android_packages_apps_AviumSetupWizard" remote="avium" />
   <project path="packages/apps/AviumSmartSideBar" name="android_packages_apps_AviumSmartSidebar" remote="avium" />
   <project path="packages/apps/AviumSystemUIEX" name="android_packages_apps_AviumSystemUIEX" remote="avium" />
   <project path="packages/apps/AviumUseful" name="android_packages_apps_AviumUseful" remote="avium" />
@@ -119,5 +124,23 @@
   <!-- Vendor -->
   <project path="vendor/avium" name="android_vendor_avium" remote="avium" />
   <project path="vendor/pixel/gsans" name="proprietary_vendor_pixel_gsans" remote="avium" />
+
+
+  <!-- QPR2-based Avium compat forks (with selective LineageOS 24.2 patches) -->
+  <project path="external/tinyalsa" name="android_external_tinyalsa" groups="pdk" remote="avium" />
+  <project path="external/tinycompress" name="android_external_tinycompress" groups="pdk" remote="avium" />
+  <project path="hardware/broadcom/libbt" name="android_hardware_broadcom_libbt" groups="pdk" remote="avium" />
+  <project path="hardware/broadcom/wlan" name="android_hardware_broadcom_wlan" groups="pdk,broadcom_wlan" remote="avium" />
+  <project path="hardware/google/camera" name="android_hardware_google_camera" groups="pdk" remote="avium" />
+  <project path="hardware/interfaces" name="android_hardware_interfaces" groups="pdk,sysui-studio" remote="avium" />
+  <project path="hardware/libhardware" name="android_hardware_libhardware" groups="pdk" remote="avium" />
+  <project path="hardware/nxp/nfc" name="android_hardware_nxp_nfc" groups="pdk" remote="avium" />
+  <project path="hardware/qcom/wlan" name="android_hardware_qcom_wlan" groups="qcom_wlan,pdk-qcom" remote="avium" />
+  <project path="hardware/st/nfc" name="android_hardware_st_nfc" groups="pdk" remote="avium" />
+  <project path="kernel/configs" name="android_kernel_configs" groups="vts,pdk" remote="avium" />
+  <project path="system/bpf" name="android_system_bpf" groups="pdk" remote="avium" />
+  <project path="system/extras" name="android_system_extras" groups="pdk" remote="avium" />
+  <project path="system/fs/fs_mgr" name="android_system_fs_fs_mgr" groups="pdk" remote="avium" />
+  <project path="system/vold" name="android_system_vold" groups="pdk" remote="avium" />
 
 </manifest>
