@@ -122,7 +122,7 @@
   <project path="hardware/qcom-caf/sm8450-6.6/audio/primary-hal" name="android_hardware_qcom_audio-ar" groups="qcom,waipio-6.6-vendor" revision="lineage-24.0-caf-sm8450-6.6" remote="lineage" />
   <project path="hardware/qcom-caf/sm8450-6.6/data-ipa-cfg-mgr" name="android_vendor_qcom_opensource_data-ipa-cfg-mgr" groups="qcom,waipio-6.6-vendor" revision="lineage-24.0-caf-sm8450-6.6" remote="lineage" />
   <project path="hardware/qcom-caf/sm8450-6.6/dataipa" name="android_vendor_qcom_opensource_dataipa" groups="qcom,waipio-6.6-vendor" revision="lineage-24.0-caf-sm8450-6.6" remote="lineage" />
-  <project path="hardware/qcom-caf/sm8450-6.6/display/core" name="android_vendor_qcom_opensource_display-core" groups="qcom" revision="lineage-24.0-caf-sm8450-6.6" remote="lineage" />
+  <project path="hardware/qcom-caf/sm8450-6.6/display/core" name="android_vendor_qcom_opensource_display-core" groups="qcom" revision="avium-17.2-caf-sm8450-6.6" remote="avium" />
   <project path="hardware/qcom-caf/sm8450-6.6/display/hal" name="android_hardware_qcom_display" groups="qcom" revision="lineage-24.0-caf-sm8450-6.6" remote="lineage" />
   <project path="hardware/qcom-caf/sm8450-6.6/display/intf" name="android_vendor_qcom_opensource_display-intf" groups="qcom" revision="lineage-24.0-caf-sm8450-6.6" remote="lineage" />
   <project path="hardware/qcom-caf/sm8550/audio/agm" name="android_vendor_qcom_opensource_agm" groups="qcom,kailua-audio" revision="lineage-24.0-caf-sm8550" remote="lineage" />
@@ -160,7 +160,7 @@
   <project path="hardware/qcom-caf/sm8850/display/intf" name="android_vendor_qcom_opensource_display-intf" groups="qcom" revision="lineage-24.0-caf-sm8850" remote="lineage" />
   <project path="hardware/qcom-caf/thermal" name="android_hardware_qcom_thermal" groups="qcom,kaanapali-vendor" remote="lineage" />
   <project path="hardware/qcom-caf/thermal-legacy-um" name="android_hardware_qcom_thermal" groups="qcom,lanai-vendor" revision="lineage-24.0-legacy-um" remote="lineage" />
-  <project path="hardware/qcom-caf/wlan" name="android_hardware_qcom_wlan" groups="qcom,kaanapali-wlan" revision="lineage-24.0-caf" remote="lineage" />
+  <project path="hardware/qcom-caf/wlan" name="android_hardware_qcom_wlan" groups="qcom,kaanapali-wlan" revision="avium-17.2-caf" remote="avium" />
   <project path="vendor/codeaurora/telephony" name="android_vendor_codeaurora_telephony" groups="qcom,qssi" remote="lineage" />
   <project path="vendor/qcom/opensource/audio-hal/st-hal" name="android_vendor_qcom_opensource_audio-hal_st-hal" groups="qcom,lahaina" remote="lineage" />
   <project path="vendor/qcom/opensource/audio-hal/st-hal-ar" name="android_vendor_qcom_opensource_audio-hal_st-hal-ar" groups="qcom,kaanapali-audio" remote="lineage" />
