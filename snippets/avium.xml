@@ -144,5 +144,6 @@
   <project path="system/extras" name="android_system_extras" groups="pdk" remote="avium" />
   <project path="system/fs/fs_mgr" name="android_system_fs_fs_mgr" groups="pdk" remote="avium" />
   <project path="system/vold" name="android_system_vold" groups="pdk" remote="avium" />
+  <project path="system/tools/hidl" name="android_system_tools_hidl" groups="pdk" remote="avium" />
 
 </manifest>

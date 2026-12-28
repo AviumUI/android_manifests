@@ -85,5 +85,6 @@
   <remove-project name="platform/system/extras" />
   <remove-project name="platform/system/fs/fs_mgr" />
   <remove-project name="platform/system/vold" />
+  <remove-project name="platform/system/tools/hidl" />
 
 </manifest>
