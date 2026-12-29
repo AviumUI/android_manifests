@@ -46,12 +46,7 @@
 
   <!-- LineageOS 24 standalone apps (no lineage-sdk dependency) -->
   <project path="packages/apps/EuiccPolicy" name="android_packages_apps_EuiccPolicy" remote="lineage" />
-  <project path="packages/apps/Glimpse" name="android_packages_apps_Glimpse" remote="lineage" />
-  <project path="packages/apps/Recorder" name="android_packages_apps_Recorder" remote="lineage" />
-  <project path="packages/apps/Seedvault" name="android_packages_apps_Seedvault" remote="lineage" />
   <project path="packages/apps/SimpleDeviceConfig" name="android_packages_apps_SimpleDeviceConfig" remote="lineage" />
-  <project path="packages/apps/SimpleSettingsConfig" name="android_packages_apps_SimpleSettingsConfig" remote="lineage" />
-  <project path="packages/apps/Twelve" name="android_packages_apps_Twelve" remote="lineage" />
 
   <!-- Build, extract, inline kernel tools & APN database -->
   <project path="lineage/scripts" name="scripts" groups="tools" revision="main" remote="lineage" />

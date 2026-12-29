@@ -105,6 +105,7 @@
   <project path="packages/apps/OmniJaws" name="android_packages_apps_OmniJaws" remote="avium" />
   <project path="packages/apps/ParanoidSense" name="android_packages_apps_ParanoidSense" remote="avium" />
   <project path="packages/apps/PocketMode" name="android_packages_apps_PocketMode" remote="avium" />
+  <project path="packages/apps/SimpleSettingsConfig" name="android_packages_apps_SimpleSettingsConfig" remote="avium" />
   <project path="packages/apps/SystemUITools" name="android_packages_apps_SystemUITools" remote="avium" />
   <project path="packages/apps/Updater" name="android_packages_apps_Updater" remote="avium" />
   <project path="packages/apps/Via" name="android_packages_apps_Via" remote="avium" />
