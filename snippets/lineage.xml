@@ -50,7 +50,6 @@
   <project path="packages/apps/Recorder" name="android_packages_apps_Recorder" remote="lineage" />
   <project path="packages/apps/Seedvault" name="android_packages_apps_Seedvault" remote="lineage" />
   <project path="packages/apps/SimpleDeviceConfig" name="android_packages_apps_SimpleDeviceConfig" remote="lineage" />
-  <project path="packages/apps/SimpleSettingsConfig" name="android_packages_apps_SimpleSettingsConfig" remote="lineage" />
   <project path="packages/apps/Twelve" name="android_packages_apps_Twelve" remote="lineage" />
 
   <!-- Build, extract, inline kernel tools & APN database -->
