@@ -87,4 +87,5 @@
   <remove-project name="platform/system/vold" />
   <remove-project name="platform/system/tools/hidl" />
 
+  <remove-project name="platform/external/dtc" />
 </manifest>
