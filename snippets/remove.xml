@@ -96,4 +96,5 @@
   <remove-project name="platform/external/XMP-Toolkit-SDK" />
   <remove-project name="platform/external/google-highway" />
   <remove-project name="platform/external/skia" />
+  <remove-project name="platform/external/zstd" />
 </manifest>
