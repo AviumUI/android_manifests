@@ -59,6 +59,7 @@
   <!-- System -->
   <remove-project name="platform/system/core" />
   <remove-project name="platform/system/keymaster" />
+  <remove-project name="platform/system/libvintf" />
   <remove-project name="platform/system/memory/libdmabufheap" />
   <remove-project name="platform/system/memory/libion" />
   <remove-project name="platform/system/netd" />
