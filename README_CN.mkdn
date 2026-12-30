@@ -5,6 +5,8 @@
 
 ---
 
+[English](README.mkdn) | **中文**
+
 > ### 更进一步的”Android+“体验
 
 **AviumUI** 是基于 LineageOS/AOSP 的项目，提供优雅的「类原生增强版」体验。我们旨在提供在国内更棒的本地化，同时保持Android的纯粹本质与体验。
@@ -14,58 +16,164 @@
 - **本质保留**：在优化体验的同时维护Android的核心体验
 - **目标驱动增强**：仅添加 **目标驱动功能+**：励志打造出”本地化+++“的体验
 
-##  📥  Get it！
+---
 
-### To Sync ###
+## 📥 开始使用
+
+### 1. 同步源码
 
 ```bash
-# Initialize local repository
+# 初始化本地仓库
 repo init -u https://github.com/AviumUI/android_manifests -b avium-17.2 --git-lfs
 
-# Sync
+# 同步源码
 repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 ```
 
-### To Start ###
-我们完全兼容 LineageOS 的设备树。您可以直接同步适用于该设备的 LineageOS 设备源码。我们提供了一些特殊配置：
+#### 可选：Bazel / GKI 内核平台工具链
+
+为了节省磁盘空间和网络带宽，预置的 GKI/Bazel 内核工具链清单（`snippets/kernel-5.15.xml`、`kernel-6.1.xml`、`kernel-6.6.xml`、`kernel-6.12.xml`、`kernel-6.18.xml`）**默认不会同步**。如果您的设备需要使用 Bazel 构建内核（设备树配置了 `TARGET_KERNEL_PLATFORM_TARGET`），请在 `.repo/local_manifests/kernel.xml` 中按需引入对应版本：
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <include name="snippets/kernel-6.6.xml" />
+</manifest>
 ```
-# 选择是否将当前时、分、秒添加到版本号中
-AVIUM_VERSION_APPEND_TIME_OF_DAY ?= false
-# 构建者名称
-AVIUM_MAINTAINER ?= Unknown
 
-# Soc型号
-AVIUM_SETTINGS_SOC_MODEL_NAME ?= Unknown
-# 设备代号
-AVIUM_SETTINGS_DEVICE_CODENAME ?= Unknown
+保存后重新执行 `repo sync` 即可。
 
-# 选择是否开启gms
-WITH_GMS ?= false
-# LatinIMEGooglePrebuilt
-# 仅在构建非gms版本时起作用
-# 在gms版本上会使用gms中的Gboard
-TARGET_INCLUDE_GOOGLEIME ?= false
-TARGET_GOOGLEIME_OVERRIDE_IME ?= false
+---
 
-# 将此配置指定为true来开启欺骗 Prop，
-# 用于隐藏 bootloader 解锁状态
-AVIUM_FORCE_SET_FAKE_PROP ?= false
+### 2. 适配 LineageOS 设备树
 
-# 通常在 Android 17 QPR2 上，模糊已经默认启用
-# 将 TARGET_FORCE_ENABLE_BLUR 指定为true来强制开启模糊
-TARGET_FORCE_ENABLE_BLUR ?= false
-```
-请在您的设备树中lineage_xxx.mk、device.mk或等效mk中添加这些配置。
-
-### To Build ###
+AviumUI 高度兼容 LineageOS 设备树（同时支持 `avium_<device>` 与 `lineage_<device>` 产品目标）。拉取对应机型的 LineageOS 设备树后，可以直接使用内置脚本一键适配：
 
 ```bash
-# Set up environment
+. build/envsetup.sh
+avium adapt_dt device/<vendor>/<codename>
+```
+
+该命令会自动完成以下处理：
+- 将 `vendor/lineage/{config,build}` 替换为 `vendor/avium/{config,build}`，并将 `vendor/lineage/sepolicy` 指向 `device/lineage/sepolicy`。
+- 将 `lineage_<device>.mk` 重命名为 `avium_<device>.mk`，并更新 `AndroidProducts.mk` 与 `PRODUCT_NAME` 中的 `lineage_` 前缀为 `avium_`，适配后可直接使用 `lunch avium_<device>-cp4a-userdebug`。
+- 扫描并提示设备树中仍残留的已移除 LineageOS 目标（如 `lineage-sdk`、`Aperture`、`LineageParts`）。
+
+#### 旧设备兼容：Legacy ION 支持
+
+如果旧内核或旧 vendor 二进制依赖已移除的旧版 ION 接口（`libion` / `libdmabufheap` legacy 实现），可在设备树中按需开启：
+
+```makefile
+# 在 device.mk / common.mk 中添加
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
+# 在 BoardConfig.mk 中添加
+include device/lineage/sepolicy/libion/sepolicy.mk
+```
+
+---
+
+## ⚙️ 构建选项与配置说明
+
+将所需配置添加到设备树的 `avium_<device>.mk`、`lineage_<device>.mk`、`device.mk`（分区类选项添加到 `BoardConfig.mk`）即可生效。
+
+### 版本与设备信息
+
+| 选项 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `AVIUM_MAINTAINER` | `Unknown` | 维护者名称，显示在「设置 -> 关于手机」及 `ro.avium.maintainer` 属性中。 |
+| `AVIUM_IS_OFFICIAL` | `false` | 设为 `true` 时标记为 `Official` 官方构建，并内置 `Updater` OTA 更新应用。 |
+| `AVIUM_VERSION_APPEND_TIME_OF_DAY` | `false` | 设为 `true` 时在版本号和刷机包日期后追加 UTC 时分秒（`_HHMMSS`）。 |
+| `AVIUM_SETTINGS_SOC_MODEL_NAME` | `Unknown` | 在「设置 -> 关于手机」中显示的 SoC 型号名称。 |
+| `AVIUM_SETTINGS_DEVICE_CODENAME` | `Unknown` | 在「设置 -> 关于手机」中显示的设备型号/代号。 |
+
+### GMS、可安装 GMS APEX 与输入法
+
+| 选项 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `WITH_GMS` | `false` | 设为 `true` 时内置完整 Pixel GMS（`vendor/pixel/{gms,clocks,sounds}`）。开启前请先运行 `avium get_gms` 同步 GMS 仓库（非交互模式：`avium get_gms --cli --update-local-manifests --run-sync`；移除可执行 `avium remove_gms`）。 |
+| `AVIUM_GMS_APEX_STUBS` | `true` | 在 **Vanilla**（`WITH_GMS=false`）构建中，当 `AVIUM_GMS_APEX_KEYS_DIR` 存在签名密钥时，自动内置可安装 GMS APEX 占位模块（`org.avium.gms.core` / `org.avium.gms.apps`）。设为 `false` 可关闭。 |
+| `AVIUM_GMS_APEX_KEYS_DIR` | `vendor/avium-priv/keys/gms_apex` | 指定 GMS APEX 签名密钥目录（需包含 `org.avium.gms.{pem,avbpubkey,pk8,x509.pem}` 与 `Android.bp`）。 |
+| `TARGET_INCLUDE_GOOGLEIME` | `false` | 仅在 **Vanilla** 构建下生效：设为 `true` 时内置预编译 Gboard（`LatinIMEGooglePrebuilt`）；`WITH_GMS=true` 时自动忽略。 |
+| `TARGET_GOOGLEIME_OVERRIDE_IME` | `false` | 当 `TARGET_INCLUDE_GOOGLEIME=true` 时，设为 `true` 将用 Gboard 覆盖替换默认 AOSP 输入法。 |
+
+### 系统功能与分区行为
+
+| 选项 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `TARGET_FORCE_ENABLE_BLUR` | `false` | Android 17 QPR2 通常已默认启用模糊；若设备未自动开启，设为 `true` 可强制启用 SurfaceFlinger 背景模糊（`ro.surface_flinger.supports_background_blur=1`）。 |
+| `TARGET_FACE_UNLOCK_SUPPORTED` | `$(TARGET_SUPPORTS_64_BIT_APPS)` | 控制是否内置 `ParanoidSense` 人脸解锁服务，设为 `false` 可移除。 |
+| `TARGET_BOOTANIMATION_HALF_RES` | `false` | 设为 `true` 使用半分辨率开机动画（`TARGET_SCREEN_WIDTH` / `TARGET_SCREEN_HEIGHT` 控制缩放，`TARGET_BOOTANIMATION` 可指定自定义预编译动画包）。 |
+| `WITHOUT_RESERVED_SIZE` | *(未设置)* | 在 `BoardConfig.mk` 中设为 `true` 可跳过 Vanilla 构建默认的分区预留空间（适合 super / 动态分区空间较紧张的设备）。 |
+
+### 开发与编译加速选项
+
+| 选项 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `AVIUM_FAST_DEV_BUILD` | `false` | 本地快速开发模式：跳过大部分应用 dexpreopt（仅编译 boot image 与 system_server）并关闭全局 R8 优化（`SYSTEM_OPTIMIZE_JAVA=false`、`SYSTEMUI_OPTIMIZE_JAVA=false`），大幅缩短编译时间。**请勿用于正式发布版**。 |
+| `WITH_ADB_INSECURE` | *(未设置)* | 在 `userdebug` 构建下关闭 ADB 授权验证（`ro.adb.secure=0`），方便本地无屏/开机阶段抓日志调试。 |
+
+#### 设备树配置示例
+
+```makefile
+# 设备与维护者信息
+AVIUM_MAINTAINER := YourName
+AVIUM_SETTINGS_SOC_MODEL_NAME := Snapdragon 8 Gen 3
+AVIUM_SETTINGS_DEVICE_CODENAME := MyDevice
+
+# 构建选项
+AVIUM_VERSION_APPEND_TIME_OF_DAY := false
+WITH_GMS := false
+TARGET_INCLUDE_GOOGLEIME := true
+TARGET_GOOGLEIME_OVERRIDE_IME := false
+
+# 系统特性
+TARGET_FORCE_ENABLE_BLUR := false
+```
+
+---
+
+## 🛠️ 编译与内置命令
+
+### 常规编译
+
+```bash
+# 初始化编译环境
 . build/envsetup.sh
 
-# Choose a target
-lunch lineage_$device-cp4a-userdebug
+# 选择目标设备（优先匹配 avium_<device>，兼容回退到 lineage_<device>）
+breakfast <device> userdebug
+# 或手动执行：
+# lunch avium_<device>-cp4a-userdebug
 
-# To build
+# 开始构建刷机包
 m bacon -j$(nproc --all)
+# 快捷命令：brunch <device>
 ```
+
+### 快速开发与 Soong-Only 编译快捷命令
+
+```bash
+# 开启快速本地开发模式编译
+AVIUM_FAST_DEV_BUILD=true m bacon -j$(nproc --all)
+
+# 单模块快速编译（Soong-only + 局部构图）
+mfast SystemUI
+
+# 使用 Soong-only 模式直接生成 OTA / bacon 刷机包
+mbacon
+# 或指定目标：mfull otapackage
+```
+
+### 内置 `avium` 辅助命令
+
+执行 `. build/envsetup.sh` 后可用：
+
+| 命令 | 说明 |
+| :--- | :--- |
+| `avium build <device> [variant] [target]` | 一键选择目标并编译（`target` 支持 `bacon`、`fastbootpackage`、`recoveryimage`、`bootimage`）。 |
+| `avium adapt_dt <device_tree_path>` | 一键适配 LineageOS 设备树（转换 `vendor/avium` 路径并将产品目标转换为 `avium_<device>`）。 |
+| `avium get_gms [--cli --update-local-manifests --run-sync]` | 同步 Pixel GMS 仓库（`vendor/pixel/{gms,clocks,sounds}`）。 |
+| `avium remove_gms` | 移除已同步的 Pixel GMS 仓库及对应的 local manifest 配置。 |
+| `avium gerrit [init\|push_for_review]` | 初始化 AviumUI Gerrit（`https://review.aviumui.org`）配置并推送代码审查。 |
+| `repopick <change_num>` | 从 Gerrit 快速 cherry-pick 变更。 |
