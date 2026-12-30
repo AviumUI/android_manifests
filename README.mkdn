@@ -4,75 +4,175 @@
 <h3 align="center">Sunward wings etch freedom on the dawn.</h3>
 
 ---
-**English** | [CN](README_CN.mkdn) 
+
+**English** | [中文](README_CN.mkdn)
 
 > ### Refined Android Experience
 
-**AviumUI** is a meticulously crafted interface layer based on LineageOS/AOSP, delivering a polished "stock-Android-plus" experience. We focus on thoughtful enhancements to core functionality while preserving Android's fundamental purity and performance.
+**AviumUI** is a meticulously crafted interface layer based on LineageOS/AOSP (Android 17 QPR2 / `cp4a`), delivering a polished "stock-Android-plus" experience with native Material 3 Expressive apps and thoughtful localization while preserving Android's core purity and performance.
 
-##  ✨ Design Principles
+## ✨ Design Principles
 
-- **Essence Preservation**: Maintain Android's core integrity while refining the experience
-- **Purpose-Driven Enhancements**: Only meaningful additions that solve real user needs
+- **Essence Preservation**: Maintain Android's core integrity, smoothness, and AOSP/LineageOS compatibility.
+- **Purpose-Driven Enhancements**: Only meaningful additions that solve real user needs.
 
-##  📥 Getting Started
+---
 
-### To Sync ###
+## 📥 Getting Started
+
+### 1. Sync Source
 
 ```bash
 # Initialize local repository
 repo init -u https://github.com/AviumUI/android_manifests -b avium-17.2 --git-lfs
 
-# Sync
+# Sync source tree
 repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 ```
-### To Start ###
-We are fully compatible with the Lineage device tree. You can directly sync the Lineage device applicable to this device. We provide some special configs:
+
+#### Optional: Bazel / GKI Kernel Platform Toolchains
+
+Prebuilt GKI/Bazel kernel platform manifests (`snippets/kernel-5.15.xml`, `kernel-6.1.xml`, `kernel-6.6.xml`, `kernel-6.12.xml`, `kernel-6.18.xml`) are **not** synced by default to save bandwidth and disk space. If your device builds a Bazel kernel (`TARGET_KERNEL_PLATFORM_TARGET`), add a local manifest such as `.repo/local_manifests/kernel.xml`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <include name="snippets/kernel-6.6.xml" />
+</manifest>
 ```
-# AVIUM_VERSION_APPEND_TIME_OF_DAY is a boolean flag to indicate
-# whether to append time of day to the build date.
-AVIUM_VERSION_APPEND_TIME_OF_DAY ?= false
-# Maintainer
-# AVIUM_MAINTAINER is a string that represents the maintainer of the build.
-AVIUM_MAINTAINER ?= Unknown
 
-# Settings
-# Soc model name
-AVIUM_SETTINGS_SOC_MODEL_NAME ?= Unknown
-# Device code name
-AVIUM_SETTINGS_DEVICE_CODENAME ?= Unknown
+Then run `repo sync` again.
 
-# GMS
-# WITH_GMS is a boolean flag to indicate 
-# whether to include Google Mobile Services (GMS) in the build.
-WITH_GMS ?= false
-# LatinIMEGooglePrebuilt
-# Only works on vanilla builds,
-# GMS builds will use the Google IME from GMS.
-TARGET_INCLUDE_GOOGLEIME ?= false
-TARGET_GOOGLEIME_OVERRIDE_IME ?= false
+---
 
-# Spoof Props
-# Set to true to enable spoofing fake props.
-# For letting apps think they are running on a locked device.
-AVIUM_FORCE_SET_FAKE_PROP ?= false
+### 2. Adapt a LineageOS Device Tree
 
-# Blur Effect
-# The blur usually enabled on Android 17 QPR2.
-# If the blur not enabled, set to true to force enable blur for SystemUI.
-TARGET_FORCE_ENABLE_BLUR ?= false
-```
-Please add these configs to lineage_xxx.mk, device.mk or equivalent Makefile.
-
-### To Build ###
+AviumUI is designed to be compatible with LineageOS device trees. After cloning your device tree, run the built-in adaptation helper:
 
 ```bash
-# Set up environment
+. build/envsetup.sh
+avium adapt_dt device/<vendor>/<codename>
+```
+
+This rewrites `vendor/lineage/{config,build}` references to `vendor/avium/{config,build}` (and `vendor/lineage/sepolicy` to `device/lineage/sepolicy`), and warns if any removed LineageOS targets (e.g. `lineage-sdk`, `Aperture`, `LineageParts`) are still referenced.
+
+#### Legacy ION Support (Older Kernels / Blobs)
+
+For legacy devices whose vendor blobs still require ION (`libion` / `libdmabufheap` legacy backend), enable it in your device tree:
+
+```makefile
+# In device.mk / common.mk
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
+# In BoardConfig.mk
+include device/lineage/sepolicy/libion/sepolicy.mk
+```
+
+---
+
+## ⚙️ Build Options & Flags
+
+Add the options you need in your device tree (`lineage_<device>.mk`, `avium_<device>.mk`, `device.mk`, or `BoardConfig.mk` where noted).
+
+### Version & Device Info
+
+| Flag | Default | Description |
+| :--- | :--- | :--- |
+| `AVIUM_MAINTAINER` | `Unknown` | Maintainer name displayed in Settings > About Phone (`ro.avium.maintainer`). |
+| `AVIUM_IS_OFFICIAL` | `false` | Marks the build as `Official` and includes the `Updater` OTA app. |
+| `AVIUM_VERSION_APPEND_TIME_OF_DAY` | `false` | Appends UTC time (`_HHMMSS`) to the build date in the ROM version and zip name. |
+| `AVIUM_SETTINGS_SOC_MODEL_NAME` | `Unknown` | SoC model name shown in Settings > About Phone. |
+| `AVIUM_SETTINGS_DEVICE_CODENAME` | `Unknown` | Device model / codename shown in Settings > About Phone. |
+
+### GMS, Installable GMS APEX & Input Method
+
+| Flag | Default | Description |
+| :--- | :--- | :--- |
+| `WITH_GMS` | `false` | Bundles Pixel GMS (`vendor/pixel/{gms,clocks,sounds}`). Run `avium get_gms` first to sync GMS repos (or `avium get_gms --cli --update-local-manifests --run-sync`; remove with `avium remove_gms`). |
+| `AVIUM_GMS_APEX_STUBS` | `true` | On **Vanilla** (`WITH_GMS=false`) builds, enables installable GMS APEX stubs (`org.avium.gms.core` / `org.avium.gms.apps`) when signing keys exist in `AVIUM_GMS_APEX_KEYS_DIR`. Set to `false` to disable. |
+| `AVIUM_GMS_APEX_KEYS_DIR` | `vendor/avium-priv/keys/gms_apex` | Path to out-of-tree GMS APEX signing keys (`org.avium.gms.{pem,avbpubkey,pk8,x509.pem}` and `Android.bp`). |
+| `TARGET_INCLUDE_GOOGLEIME` | `false` | Includes prebuilt Gboard (`LatinIMEGooglePrebuilt`) on **Vanilla** builds only (ignored when `WITH_GMS=true`). |
+| `TARGET_GOOGLEIME_OVERRIDE_IME` | `false` | When `TARGET_INCLUDE_GOOGLEIME=true`, replaces the default AOSP IME with Gboard. |
+
+### System Features & Partition Behavior
+
+| Flag | Default | Description |
+| :--- | :--- | :--- |
+| `AVIUM_FORCE_SET_FAKE_PROP` | `false` | Spoofs verified-boot props so apps see a locked bootloader state. |
+| `TARGET_FORCE_ENABLE_BLUR` | `false` | Forces SurfaceFlinger background blur (`ro.surface_flinger.supports_background_blur=1`) if not enabled by default on the device. |
+| `TARGET_FACE_UNLOCK_SUPPORTED` | `$(TARGET_SUPPORTS_64_BIT_APPS)` | Includes `ParanoidSense` face unlock support. Set to `false` to exclude. |
+| `TARGET_BOOTANIMATION_HALF_RES` | `false` | Uses half-resolution bootanimation (`TARGET_SCREEN_WIDTH` / `TARGET_SCREEN_HEIGHT` control scaling; `TARGET_BOOTANIMATION` overrides with a prebuilt zip). |
+| `WITHOUT_RESERVED_SIZE` | *(unset)* | Set in `BoardConfig.mk` to skip default Vanilla partition reserved-size allocation on devices with tight super/dynamic partitions. |
+
+### Developer & Build Speed Options
+
+| Flag | Default | Description |
+| :--- | :--- | :--- |
+| `AVIUM_FAST_DEV_BUILD` | `false` | Speeds up local development builds by limiting dexpreopt to boot/system_server and disabling R8 whole-program optimization (`SYSTEM_OPTIMIZE_JAVA=false`, `SYSTEMUI_OPTIMIZE_JAVA=false`). Do **not** enable for release builds. |
+| `WITH_ADB_INSECURE` | *(unset)* | Disables ADB RSA authentication (`ro.adb.secure=0`) on `userdebug` builds for local debugging. |
+
+#### Example Device Makefile Snippet
+
+```makefile
+# Device & Maintainer info
+AVIUM_MAINTAINER := YourName
+AVIUM_SETTINGS_SOC_MODEL_NAME := Snapdragon 8 Gen 3
+AVIUM_SETTINGS_DEVICE_CODENAME := MyDevice
+
+# Build options
+AVIUM_VERSION_APPEND_TIME_OF_DAY := false
+WITH_GMS := false
+TARGET_INCLUDE_GOOGLEIME := true
+TARGET_GOOGLEIME_OVERRIDE_IME := false
+
+# System tweaks
+AVIUM_FORCE_SET_FAKE_PROP := false
+TARGET_FORCE_ENABLE_BLUR := false
+```
+
+---
+
+## 🛠️ Building & CLI Utilities
+
+### Standard Build
+
+```bash
+# Set up build environment
 . build/envsetup.sh
 
-# Choose a target
-lunch lineage_$device-cp4a-userdebug
+# Select target (auto-resolves avium_<device> or lineage_<device> with release cp4a)
+breakfast <device> userdebug
+# Or explicitly:
+# lunch lineage_<device>-cp4a-userdebug
 
-# To build
+# Build OTA package
 m bacon -j$(nproc --all)
+# Shortcut: brunch <device>
 ```
+
+### Fast Local Development & Soong-Only Shortcuts
+
+```bash
+# Fast local dev build (skip full dexpreopt & R8)
+AVIUM_FAST_DEV_BUILD=true m bacon -j$(nproc --all)
+
+# Build a single Soong module quickly (partial analysis)
+mfast SystemUI
+
+# Build OTA / bacon using Soong-only mode
+mbacon
+# Or specific target: mfull otapackage
+```
+
+### Built-in `avium` Helper Commands
+
+After sourcing `build/envsetup.sh`:
+
+| Command | Description |
+| :--- | :--- |
+| `avium build <device> [variant] [target]` | One-step lunch + build (`target`: `bacon`, `fastbootpackage`, `recoveryimage`, `bootimage`). |
+| `avium adapt_dt <device_tree_path>` | Adapts a LineageOS device tree to `vendor/avium`. |
+| `avium get_gms [--cli --update-local-manifests --run-sync]` | Syncs Pixel GMS repositories (`vendor/pixel/{gms,clocks,sounds}`). |
+| `avium remove_gms` | Removes synced Pixel GMS repositories and local manifest entry. |
+| `avium gerrit [init\|push_for_review]` | Configures AviumUI Gerrit (`https://review.aviumui.org`) and pushes patches for review. |
+| `repopick <change_num>` | Cherry-picks changes from Gerrit. |
