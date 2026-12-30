@@ -183,4 +183,10 @@
   <project path="vendor/qcom/opensource/vibrator" name="android_vendor_qcom_opensource_vibrator" groups="qcom,kaanapali-vendor" remote="avium" />
   <project path="vendor/st/opensource/keymaster" name="android_vendor_st_opensource_keymaster" groups="qcom,kaanapali-vendor" remote="lineage" />
 
+
+  <!-- LineageOS QPR2 vendor compatibility (lineage-24.2) -->
+  <project path="bionic" name="android_bionic" remote="lineage" revision="lineage-24.2" />
+  <project path="external/XMP-Toolkit-SDK" name="android_external_XMP-Toolkit-SDK" remote="lineage" revision="lineage-24.2" />
+  <project path="external/google-highway" name="android_external_google-highway" remote="lineage" revision="lineage-24.2" />
+  <project path="external/skia" name="android_external_skia" remote="lineage" revision="lineage-24.2" />
 </manifest>
