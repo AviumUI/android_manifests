@@ -191,4 +191,10 @@
   <project path="external/google-highway" name="android_external_google-highway" remote="lineage" revision="lineage-24.2" />
   <project path="external/skia" name="android_external_skia" remote="lineage" revision="lineage-24.2" />
   <project path="external/zstd" name="android_external_zstd" groups="pdk" remote="lineage" revision="lineage-24.2" />
+  <project path="bootable/deprecated-ota" name="android_bootable_deprecated-ota" groups="pdk" remote="lineage" revision="lineage-24.2" />
+  <project path="external/avb" name="android_external_avb" groups="pdk" remote="lineage" revision="lineage-24.2" />
+  <project path="external/v4l2_codec2" name="android_external_v4l2_codec2" groups="pdk" remote="lineage" revision="lineage-24.2" />
+  <project path="system/libziparchive" name="android_system_libziparchive" groups="pdk" remote="lineage" revision="lineage-24.2" />
+  <project path="system/logging" name="android_system_logging" groups="pdk" remote="lineage" revision="lineage-24.2" />
+  <project path="system/media" name="android_system_media" groups="pdk" remote="lineage" revision="lineage-24.2" />
 </manifest>

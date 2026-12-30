@@ -97,4 +97,10 @@
   <remove-project name="platform/external/google-highway" />
   <remove-project name="platform/external/skia" />
   <remove-project name="platform/external/zstd" />
+  <remove-project name="platform/bootable/deprecated-ota" />
+  <remove-project name="platform/external/avb" />
+  <remove-project name="platform/external/v4l2_codec2" />
+  <remove-project name="platform/system/libziparchive" />
+  <remove-project name="platform/system/logging" />
+  <remove-project name="platform/system/media" />
 </manifest>
