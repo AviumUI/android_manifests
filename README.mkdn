@@ -57,7 +57,7 @@ avium adapt_dt device/<vendor>/<codename>
 This automatically:
 - Rewrites `vendor/lineage/{config,build}` references to `vendor/avium/{config,build}` (and `vendor/lineage/sepolicy` to `device/lineage/sepolicy`).
 - Renames `lineage_<device>.mk` to `avium_<device>.mk` and updates `AndroidProducts.mk` and `PRODUCT_NAME` from `lineage_` to `avium_` so you can build with `lunch avium_<device>-cp4a-userdebug`.
-- Warns if any removed LineageOS targets (e.g. `lineage-sdk`, `Aperture`, `LineageParts`) are still referenced.
+- Retargets `lineageos.platform` RRO overlays (`AndroidManifest.xml`) to `org.avium.loshalshim.res` and warns if any removed LineageOS targets (e.g. `lineage-sdk`, `Aperture`, `LineageParts`) are still referenced.
 
 #### Legacy ION Support (Older Kernels / Blobs)
 
@@ -89,12 +89,20 @@ Add the options you need in your device tree (`avium_<device>.mk`, `lineage_<dev
 
 ### GMS, Installable GMS APEX & Input Method
 
+AviumUI supports **three** GMS build modes:
+
+1. **Vanilla + GMS APEX Stubs (Default — `WITH_GMS=false`)**: Ships lightweight v1 GMS APEX stubs (`org.avium.gms.core` / `org.avium.gms.apps`) by default so users can install or update GMS later via Settings without reflashing. Uses out-of-tree keys in `AVIUM_GMS_APEX_KEYS_DIR` when present; for third-party/community maintainers without private keys, run `avium get_gms_apex --stubs` to bundle official pre-signed v1 stubs (updatable directly from `AviumUI/avium_gms_apex`); otherwise falls back to dev/test keys automatically. Set `AVIUM_GMS_APEX_STUBS=false` to build pure Vanilla without stubs.
+2. **Built-in GMS APEX (Default GMS — `WITH_GMS=true`)**: Preinstalls the full signed GMS APEX modules (`org.avium.gms.core.apex` + `org.avium.gms.apps.apex`) into `/product/apex/`. Run `avium get_gms_apex` once to fetch the prebuilt APEX packages into `vendor/pixel/gms_apex` (or point `AVIUM_GMS_APEX_PREBUILT_DIR` to your own directory).
+3. **Traditional Legacy GMS (`WITH_GMS=true WITH_GMS_LEGACY=true`)**: Bundles classic Pixel GMS APKs directly from `vendor/pixel/{gms,clocks,sounds}` (excludes GMS APEX stubs/prebuilts). Run `avium get_gms` first to sync those repos.
+
 | Flag | Default | Description |
 | :--- | :--- | :--- |
-| `WITH_GMS` | `false` | Bundles Pixel GMS (`vendor/pixel/{gms,clocks,sounds}`). Run `avium get_gms` first to sync GMS repos (or `avium get_gms --cli --update-local-manifests --run-sync`; remove with `avium remove_gms`). |
-| `AVIUM_GMS_APEX_STUBS` | `true` | On **Vanilla** (`WITH_GMS=false`) builds, enables installable GMS APEX stubs (`org.avium.gms.core` / `org.avium.gms.apps`) when signing keys exist in `AVIUM_GMS_APEX_KEYS_DIR`. Set to `false` to disable. |
-| `AVIUM_GMS_APEX_KEYS_DIR` | `vendor/avium-priv/keys/gms_apex` | Path to out-of-tree GMS APEX signing keys (`org.avium.gms.{pem,avbpubkey,pk8,x509.pem}` and `Android.bp`). |
-| `TARGET_INCLUDE_GOOGLEIME` | `false` | Includes prebuilt Gboard (`LatinIMEGooglePrebuilt`) on **Vanilla** builds only (ignored when `WITH_GMS=true`). |
+| `WITH_GMS` | `false` | Enables GMS. Defaults to **Built-in GMS APEX** (`AVIUM_GMS_MODE=apex`) unless `WITH_GMS_LEGACY=true` is also set. Run `avium get_gms_apex` first to download prebuilt APEXes. |
+| `WITH_GMS_LEGACY` | `false` | Switches to **traditional legacy Pixel GMS** (`vendor/pixel/{gms,clocks,sounds}`, automatically implies `WITH_GMS=true`). Run `avium get_gms` first (or `avium get_gms --cli --update-local-manifests --run-sync`; remove with `avium remove_gms`). |
+| `AVIUM_GMS_APEX_STUBS` | `true` | On **Vanilla** (`WITH_GMS=false`) builds, enables installable GMS APEX v1 stubs by default. Set to `false` to disable stubs completely. |
+| `AVIUM_GMS_APEX_PREBUILT_DIR` | `vendor/pixel/gms_apex` | Directory containing prebuilt full GMS APEXes (`org.avium.gms.{core,apps}.apex`) and/or official pre-signed v1 stubs (`org.avium.gms.{core,apps}-stub.apex`), `org.avium.gms.avbpubkey`, and `Android.bp` (also auto-detects `vendor/avium/apex/gms/prebuilt`). |
+| `AVIUM_GMS_APEX_KEYS_DIR` | `vendor/avium-priv/keys/gms_apex` | Path to out-of-tree production GMS APEX signing keys (`org.avium.gms.{pem,avbpubkey,pk8,x509.pem}` and `Android.bp`). Required for official builds updatable from `AviumUI/avium_gms_apex`; falls back to dev/test keys when unset. |
+| `TARGET_INCLUDE_GOOGLEIME` | `false` | Includes prebuilt Gboard (`LatinIMEGooglePrebuilt`) on Vanilla and Built-in GMS APEX builds (automatically disabled when `WITH_GMS_LEGACY=true`). |
 | `TARGET_GOOGLEIME_OVERRIDE_IME` | `false` | When `TARGET_INCLUDE_GOOGLEIME=true`, replaces the default AOSP IME with Gboard. |
 
 ### System Features & Partition Behavior
@@ -123,7 +131,12 @@ AVIUM_SETTINGS_DEVICE_CODENAME := MyDevice
 
 # Build options
 AVIUM_VERSION_APPEND_TIME_OF_DAY := false
+# GMS modes:
+#   Default (WITH_GMS=false):              Vanilla + GMS APEX stubs (AVIUM_GMS_APEX_STUBS=true)
+#   Built-in GMS APEX (WITH_GMS=true):     Preinstalled full GMS APEX (run `avium get_gms_apex` first)
+#   Legacy GMS (WITH_GMS_LEGACY=true):     Traditional vendor/pixel/gms (run `avium get_gms` first)
 WITH_GMS := false
+# WITH_GMS_LEGACY := true
 TARGET_INCLUDE_GOOGLEIME := true
 TARGET_GOOGLEIME_OVERRIDE_IME := false
 
@@ -173,7 +186,8 @@ After sourcing `build/envsetup.sh`:
 | :--- | :--- |
 | `avium build <device> [variant] [target]` | One-step lunch + build (`target`: `bacon`, `fastbootpackage`, `recoveryimage`, `bootimage`). |
 | `avium adapt_dt <device_tree_path>` | Adapts a LineageOS device tree (`vendor/avium` paths + `avium_<device>` product targets). |
-| `avium get_gms [--cli --update-local-manifests --run-sync]` | Syncs Pixel GMS repositories (`vendor/pixel/{gms,clocks,sounds}`). |
+| `avium get_gms_apex [--stubs\|--all] [--out-dir DIR]` | Downloads & verifies prebuilt full GMS APEX modules (for `WITH_GMS=true`) or official pre-signed v1 stubs (`--stubs`, for third-party Vanilla builds) into `vendor/pixel/gms_apex`. |
+| `avium get_gms [--cli --update-local-manifests --run-sync]` | Syncs legacy Pixel GMS repositories (`vendor/pixel/{gms,clocks,sounds}`, for `WITH_GMS_LEGACY=true`). |
 | `avium remove_gms` | Removes synced Pixel GMS repositories and local manifest entry. |
 | `avium gerrit [init\|push_for_review]` | Configures AviumUI Gerrit (`https://review.aviumui.org`) and pushes patches for review. |
 | `repopick <change_num>` | Cherry-picks changes from Gerrit. |
