@@ -89,12 +89,20 @@ include device/lineage/sepolicy/libion/sepolicy.mk
 
 ### GMS、可安装 GMS APEX 与输入法
 
+AviumUI 支持 **三种** GMS 构建模式：
+
+1. **Vanilla + GMS APEX 占位模块（默认，`WITH_GMS=false`）**：默认开启 GMS APEX stub 构建（内置 v1 占位模块 `org.avium.gms.core` / `org.avium.gms.apps`），开机后用户可在设置中按需在线安装/更新 GMS，无需重刷底包。若存在 `AVIUM_GMS_APEX_KEYS_DIR` 则使用正式密钥签名，否则自动回退到开发测试密钥；设置 `AVIUM_GMS_APEX_STUBS=false` 可关闭占位模块构建纯 Vanilla。
+2. **内置完整 GMS APEX（`WITH_GMS=true` 默认模式）**：将完整预编译签名的 `org.avium.gms.core.apex` 与 `org.avium.gms.apps.apex` 直接内置到 `/product/apex/`。编译前先执行 `avium get_gms_apex` 拉取预编译包到 `vendor/pixel/gms_apex`（或通过 `AVIUM_GMS_APEX_PREBUILT_DIR` 指定目录）。
+3. **传统 GMS 包构建（`WITH_GMS=true WITH_GMS_LEGACY=true`）**：走传统 `vendor/pixel/{gms,clocks,sounds}` 方案直接内置独立 GMS APK（不包含 GMS APEX 模块）。开启前需先运行 `avium get_gms` 同步对应仓库。
+
 | 选项 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `WITH_GMS` | `false` | 设为 `true` 时内置完整 Pixel GMS（`vendor/pixel/{gms,clocks,sounds}`）。开启前请先运行 `avium get_gms` 同步 GMS 仓库（非交互模式：`avium get_gms --cli --update-local-manifests --run-sync`；移除可执行 `avium remove_gms`）。 |
-| `AVIUM_GMS_APEX_STUBS` | `true` | 在 **Vanilla**（`WITH_GMS=false`）构建中，当 `AVIUM_GMS_APEX_KEYS_DIR` 存在签名密钥时，自动内置可安装 GMS APEX 占位模块（`org.avium.gms.core` / `org.avium.gms.apps`）。设为 `false` 可关闭。 |
-| `AVIUM_GMS_APEX_KEYS_DIR` | `vendor/avium-priv/keys/gms_apex` | 指定 GMS APEX 签名密钥目录（需包含 `org.avium.gms.{pem,avbpubkey,pk8,x509.pem}` 与 `Android.bp`）。 |
-| `TARGET_INCLUDE_GOOGLEIME` | `false` | 仅在 **Vanilla** 构建下生效：设为 `true` 时内置预编译 Gboard（`LatinIMEGooglePrebuilt`）；`WITH_GMS=true` 时自动忽略。 |
+| `WITH_GMS` | `false` | 设为 `true` 时默认内置完整 **GMS APEX**（`AVIUM_GMS_MODE=apex`）；编译前请先运行 `avium get_gms_apex` 下载预编译 APEX 包。若同时设置 `WITH_GMS_LEGACY=true` 则改走传统 GMS 包构建。 |
+| `WITH_GMS_LEGACY` | `false` | 设为 `true` 时强制走 **传统 Pixel GMS** 构建（`vendor/pixel/{gms,clocks,sounds}`，会自动开启 `WITH_GMS=true`）。开启前请先运行 `avium get_gms`（非交互模式：`avium get_gms --cli --update-local-manifests --run-sync`；移除可执行 `avium remove_gms`）。 |
+| `AVIUM_GMS_APEX_STUBS` | `true` | 在 **Vanilla**（`WITH_GMS=false`）构建中默认开启 GMS APEX v1 占位模块构建。设为 `false` 可完全关闭占位模块。 |
+| `AVIUM_GMS_APEX_PREBUILT_DIR` | `vendor/pixel/gms_apex` | 内置 GMS APEX 构建读取预编译包的目录（需包含 `org.avium.gms.{core,apps}.apex`、`org.avium.gms.avbpubkey` 与 `Android.bp`，也会自动探测 `vendor/avium/apex/gms/prebuilt`）。 |
+| `AVIUM_GMS_APEX_KEYS_DIR` | `vendor/avium-priv/keys/gms_apex` | 指定正式 GMS APEX 签名密钥目录（需包含 `org.avium.gms.{pem,avbpubkey,pk8,x509.pem}` 与 `Android.bp`）。正式版需配置此目录以兼容 `AviumUI/avium_gms_apex` 在线更新；未配置时自动使用开发测试密钥。 |
+| `TARGET_INCLUDE_GOOGLEIME` | `false` | 在 Vanilla 与内置 GMS APEX 构建下生效：设为 `true` 时内置预编译 Gboard（`LatinIMEGooglePrebuilt`）；`WITH_GMS_LEGACY=true` 时自动忽略。 |
 | `TARGET_GOOGLEIME_OVERRIDE_IME` | `false` | 当 `TARGET_INCLUDE_GOOGLEIME=true` 时，设为 `true` 将用 Gboard 覆盖替换默认 AOSP 输入法。 |
 
 ### 系统功能与分区行为
@@ -123,7 +131,12 @@ AVIUM_SETTINGS_DEVICE_CODENAME := MyDevice
 
 # 构建选项
 AVIUM_VERSION_APPEND_TIME_OF_DAY := false
+# GMS 构建模式：
+#   默认（WITH_GMS=false）：              Vanilla + GMS APEX 占位模块（默认开启 AVIUM_GMS_APEX_STUBS=true）
+#   内置 GMS APEX（WITH_GMS=true）：       内置完整 GMS APEX（需先运行 `avium get_gms_apex`）
+#   传统 GMS 包（WITH_GMS_LEGACY=true）：  走传统 vendor/pixel/gms（需先运行 `avium get_gms`）
 WITH_GMS := false
+# WITH_GMS_LEGACY := true
 TARGET_INCLUDE_GOOGLEIME := true
 TARGET_GOOGLEIME_OVERRIDE_IME := false
 
@@ -173,7 +186,8 @@ mbacon
 | :--- | :--- |
 | `avium build <device> [variant] [target]` | 一键选择目标并编译（`target` 支持 `bacon`、`fastbootpackage`、`recoveryimage`、`bootimage`）。 |
 | `avium adapt_dt <device_tree_path>` | 一键适配 LineageOS 设备树（转换 `vendor/avium` 路径并将产品目标转换为 `avium_<device>`）。 |
-| `avium get_gms [--cli --update-local-manifests --run-sync]` | 同步 Pixel GMS 仓库（`vendor/pixel/{gms,clocks,sounds}`）。 |
+| `avium get_gms_apex [--out-dir DIR]` | 下载并校验预编译 GMS APEX 包到 `vendor/pixel/gms_apex`（用于默认 `WITH_GMS=true` 构建）。 |
+| `avium get_gms [--cli --update-local-manifests --run-sync]` | 同步传统 Pixel GMS 仓库（`vendor/pixel/{gms,clocks,sounds}`，用于 `WITH_GMS_LEGACY=true` 构建）。 |
 | `avium remove_gms` | 移除已同步的 Pixel GMS 仓库及对应的 local manifest 配置。 |
 | `avium gerrit [init\|push_for_review]` | 初始化 AviumUI Gerrit（`https://review.aviumui.org`）配置并推送代码审查。 |
 | `repopick <change_num>` | 从 Gerrit 快速 cherry-pick 变更。 |
