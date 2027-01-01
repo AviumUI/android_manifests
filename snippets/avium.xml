@@ -95,6 +95,7 @@
   <project path="packages/apps/AviumSetup" name="android_packages_apps_AviumSetup" remote="avium" />
   <project path="packages/apps/AviumSetupWizard" name="android_packages_apps_AviumSetupWizard" remote="avium" />
   <project path="packages/apps/AviumSmartSideBar" name="android_packages_apps_AviumSmartSidebar" remote="avium" />
+  <project path="packages/apps/AviumSystemUI" name="android_packages_apps_AviumSystemUI" remote="avium" />
   <project path="packages/apps/AviumSystemUIEX" name="android_packages_apps_AviumSystemUIEX" remote="avium" />
   <project path="packages/apps/AviumUseful" name="android_packages_apps_AviumUseful" remote="avium" />
   <project path="packages/apps/BtHelper" name="android_packages_apps_BtHelper" remote="avium" />
