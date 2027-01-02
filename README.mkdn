@@ -191,3 +191,7 @@ After sourcing `build/envsetup.sh`:
 | `avium remove_gms` | Removes synced Pixel GMS repositories and local manifest entry. |
 | `avium gerrit [init\|push_for_review]` | Configures AviumUI Gerrit (`https://review.aviumui.org`) and pushes patches for review. |
 | `repopick <change_num>` | Cherry-picks changes from Gerrit. |
+
+### Migrating LineageOS Device Trees & Parts
+
+AviumUI 17.2 builds legacy-device compatibility directly into `com.avium.loshalshim` APEX and minimal framework hooks without shipping `lineageos.platform` or `org.lineageos.platform.jar`. See [docs/LINEAGE_MIGRATION.md](docs/LINEAGE_MIGRATION.md) for the complete migration guide (RRO overlays, AIDL/HIDL HAL fallback, `DeviceKeyHandler`, hardware keys/LEDs, and Parts apps).

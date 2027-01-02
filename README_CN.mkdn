@@ -191,3 +191,7 @@ mbacon
 | `avium remove_gms` | 移除已同步的 Pixel GMS 仓库及对应的 local manifest 配置。 |
 | `avium gerrit [init\|push_for_review]` | 初始化 AviumUI Gerrit（`https://review.aviumui.org`）配置并推送代码审查。 |
 | `repopick <change_num>` | 从 Gerrit 快速 cherry-pick 变更。 |
+
+### LineageOS 设备树与 Parts 应用迁移指南
+
+AviumUI 17.2 将老设备与 LineageOS 兼容能力直接内置于 `com.avium.loshalshim` APEX 及最小化框架 Hook 中，系统镜像内不包含 `lineageos.platform` APK 或 `org.lineageos.platform.jar`。完整迁移说明（RRO 覆盖、AIDL/HIDL 自动回退、`DeviceKeyHandler`、实体按键/呼吸灯与 Parts 应用去 SDK 改造）请参阅 [docs/LINEAGE_MIGRATION_CN.md](docs/LINEAGE_MIGRATION_CN.md)。
