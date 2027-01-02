@@ -118,7 +118,7 @@ AviumUI supports **three** GMS build modes:
 
 | Flag | Default | Description |
 | :--- | :--- | :--- |
-| `AVIUM_FAST_DEV_BUILD` | `false` | Speeds up local development builds by limiting dexpreopt to boot/system_server and disabling R8 whole-program optimization (`SYSTEM_OPTIMIZE_JAVA=false`, `SYSTEMUI_OPTIMIZE_JAVA=false`). Do **not** enable for release builds. |
+| `AVIUM_FAST_DEV_BUILD` | `false` | Speeds up local development builds by limiting dexpreopt to boot/system_server and disabling system R8 optimization (`SYSTEM_OPTIMIZE_JAVA=false`; `SYSTEMUI_OPTIMIZE_JAVA` remains `true` as required by Android 17 `PlatformComposeCore`—pass `DISABLE_JAVA_OPTIMIZE_REQUIREMENTS=true SYSTEMUI_OPTIMIZE_JAVA=false` to skip SystemUI R8 locally). Do **not** enable for release builds. |
 | `WITH_ADB_INSECURE` | *(unset)* | Disables ADB RSA authentication (`ro.adb.secure=0`) on `userdebug` builds for local debugging. |
 
 #### Example Device Makefile Snippet

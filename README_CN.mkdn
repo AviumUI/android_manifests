@@ -118,7 +118,7 @@ AviumUI 支持 **三种** GMS 构建模式：
 
 | 选项 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `AVIUM_FAST_DEV_BUILD` | `false` | 本地快速开发模式：跳过大部分应用 dexpreopt（仅编译 boot image 与 system_server）并关闭全局 R8 优化（`SYSTEM_OPTIMIZE_JAVA=false`、`SYSTEMUI_OPTIMIZE_JAVA=false`），大幅缩短编译时间。**请勿用于正式发布版**。 |
+| `AVIUM_FAST_DEV_BUILD` | `false` | 本地快速开发模式：跳过大部分应用 dexpreopt（仅编译 boot image 与 system_server）并关闭系统全局 R8 优化（`SYSTEM_OPTIMIZE_JAVA=false`；因 Android 17 `PlatformComposeCore` 强制校验，`SYSTEMUI_OPTIMIZE_JAVA` 保持 `true`，如需本地同时跳过 SystemUI R8 请额外传入 `DISABLE_JAVA_OPTIMIZE_REQUIREMENTS=true SYSTEMUI_OPTIMIZE_JAVA=false`），大幅缩短编译时间。**请勿用于正式发布版**。 |
 | `WITH_ADB_INSECURE` | *(未设置)* | 在 `userdebug` 构建下关闭 ADB 授权验证（`ro.adb.secure=0`），方便本地无屏/开机阶段抓日志调试。 |
 
 #### 设备树配置示例
